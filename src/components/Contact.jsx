@@ -1,43 +1,28 @@
-import { useState, useRef } from 'react';
-import {
-  Box,
-  Typography,
-  Container,
-  TextField,
-  Button,
-  Grid,
-  Paper,
-  Stack,
-  IconButton,
-  useTheme,
-  Snackbar,
-  Alert,
-} from '@mui/material';
+import { useRef, useState } from 'react';
+import { Box, Typography, Container, TextField, Button, Grid, Paper, Stack, useTheme, Snackbar, Alert } from '@mui/material';
 import { motion } from 'framer-motion';
-import EmailIcon from '@mui/icons-material/Email';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import SendIcon from '@mui/icons-material/Send';
+import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
+import LanguageRoundedIcon from '@mui/icons-material/LanguageRounded';
+import SendRoundedIcon from '@mui/icons-material/SendRounded';
+import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded';
 import emailjs from '@emailjs/browser';
 
 const MotionBox = motion.create(Box);
 
 const contactLinks = [
-  { icon: <EmailIcon />, label: 'khushalidudhabade27@gmail.com', href: 'mailto:khushalidudhabade27@gmail.com' },
-  { icon: <LinkedInIcon />, label: 'LinkedIn', href: 'http://www.linkedin.com/in/khushali-dudhabade-199a75221' },
-  { icon: <GitHubIcon />, label: 'GitHub', href: 'https://github.com/KhushaliDudhabade' },
+  { icon: <EmailOutlinedIcon />, label: 'Email', value: 'khushalidudhabade27@gmail.com', href: 'mailto:khushalidudhabade27@gmail.com' },
+  { icon: <PhoneOutlinedIcon />, label: 'Phone', value: '+91 76664 86079', href: 'tel:+917666486079' },
+  { icon: <LinkedInIcon />, label: 'LinkedIn', value: 'khushali-dudhabade', href: 'https://www.linkedin.com/in/khushali-dudhabade-199a75221' },
+  { icon: <GitHubIcon />, label: 'GitHub', value: 'KhushaliDudhabade', href: 'https://github.com/KhushaliDudhabade' },
+  { icon: <LanguageRoundedIcon />, label: 'Portfolio', value: 'portfolio-khushali27se.vercel.app', href: 'https://portfolio-khushali27se.vercel.app' },
 ];
 
-// ─── EmailJS Configuration ───────────────────────────────────────────
-// 1. Sign up at https://www.emailjs.com/ (free tier: 200 emails/month)
-// 2. Create an Email Service (e.g., Gmail) and get your SERVICE_ID
-// 3. Create an Email Template with variables: {{from_name}}, {{from_email}}, {{message}}
-// 4. Get your PUBLIC_KEY from Account > API Keys
-// 5. Replace the values below:
 const EMAILJS_SERVICE_ID = 'service_hqui1d6';
 const EMAILJS_TEMPLATE_ID = 'template_aw9pr7p';
 const EMAILJS_PUBLIC_KEY = 'fcEHhZhG-abpYIiPX';
-// ─────────────────────────────────────────────────────────────────────
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -47,116 +32,60 @@ export default function Contact() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setLoading(true);
-
     try {
-      await emailjs.sendForm(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        EMAILJS_PUBLIC_KEY
-      );
-      setSnackbar({ open: true, message: 'Message sent successfully! I\'ll get back to you soon.', severity: 'success' });
+      await emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, formRef.current, EMAILJS_PUBLIC_KEY);
+      setSnackbar({ open: true, message: 'Message sent. I’ll get back to you soon.', severity: 'success' });
       setForm({ name: '', email: '', message: '' });
     } catch (error) {
       console.error('EmailJS Error:', error);
-      setSnackbar({ open: true, message: 'Failed to send message. Please email me directly.', severity: 'error' });
+      setSnackbar({ open: true, message: 'The message could not be sent. Please email me directly.', severity: 'error' });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <Box
-      id="contact"
-      className={isDark ? 'bg-grid' : undefined}
-      sx={{
-        py: { xs: 6, md: 10 },
-        background: isDark ? '#0C0B1E' : 'linear-gradient(180deg, #f5f0ff 0%, #ede4ff 100%)',
-      }}
-    >
+    <Box id="contact" className={isDark ? 'bg-grid' : undefined} sx={{ py: { xs: 7, md: 11 }, background: isDark ? '#090D1A' : '#F7F8FC' }}>
       <Container maxWidth="lg">
-        <MotionBox
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.7 }}
-        >
-          <Typography
-            variant="overline"
-            sx={{ display: 'block', letterSpacing: 3, fontWeight: 700, color: isDark ? '#D946EF' : 'primary.main' }}
-          >
-            Contact
+        <MotionBox initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }}>
+          <Typography variant="overline" sx={{ display: 'block', letterSpacing: 2.4, fontWeight: 750, color: 'primary.main' }}>Contact</Typography>
+          <Typography variant="h3" sx={{ mt: 0.5, mb: 1.5, fontSize: { xs: '2rem', md: '2.65rem' } }}>Let’s build something useful.</Typography>
+          <Typography color="text.secondary" sx={{ maxWidth: 640, mb: 5, lineHeight: 1.75 }}>
+            I’m open to software engineering opportunities and product collaborations. Send a message or connect through any channel below.
           </Typography>
-          <Typography variant="h4" sx={{ mb: 1, fontWeight: 700 }}>
-            Get In Touch
-          </Typography>
-          <Box
-            sx={{
-              width: 60,
-              height: 4,
-              background: isDark
-                ? 'linear-gradient(90deg, #A855F7, #D946EF)'
-                : 'linear-gradient(90deg, #7c3aed, #a855f7)',
-              borderRadius: 2,
-              mb: 4,
-            }}
-          />
 
-          <Grid container spacing={4}>
+          <Grid container spacing={{ xs: 4, md: 5 }}>
             <Grid size={{ xs: 12, md: 5 }}>
-              <Typography variant="body1" color="text.secondary" sx={{ mb: 4, lineHeight: 1.8 }}>
-                I'm currently open to new opportunities and collaborations.
-                Whether you have a question, a project idea, or just want to say hi,
-                feel free to reach out!
-              </Typography>
-
-              <Stack spacing={2}>
-                {contactLinks.map((link, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.15, duration: 0.5 }}
-                  >
+              <Stack spacing={1.25}>
+                {contactLinks.map((link, index) => (
+                  <motion.div key={link.label} initial={{ opacity: 0, x: -18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.07, duration: 0.4 }}>
                     <Stack
                       direction="row"
-                      alignItems="center"
-                      spacing={2}
+                      spacing={1.5}
                       component="a"
                       href={link.href}
-                      target="_blank"
+                      target={link.href.startsWith('http') ? '_blank' : undefined}
                       rel="noopener noreferrer"
                       sx={{
+                        alignItems: 'center',
                         textDecoration: 'none',
-                        color: 'text.secondary',
+                        color: 'text.primary',
                         p: 1.5,
-                        borderRadius: 2,
-                        transition: 'all 0.3s ease',
-                        '&:hover': {
-                          color: 'primary.main',
-                          bgcolor: isDark ? 'rgba(168,85,247,0.08)' : 'rgba(124,58,237,0.05)',
-                          transform: 'translateX(8px)',
-                        },
+                        borderRadius: 2.5,
+                        border: '1px solid transparent',
+                        transition: 'all 0.22s ease',
+                        '&:hover': { borderColor: 'divider', bgcolor: isDark ? 'rgba(167,139,250,0.05)' : '#F8FAFC', transform: 'translateX(4px)' },
                       }}
                     >
-                      <IconButton
-                        size="small"
-                        sx={{
-                          color: isDark ? '#A855F7' : 'primary.main',
-                          bgcolor: isDark ? 'rgba(168,85,247,0.12)' : 'rgba(124,58,237,0.08)',
-                        }}
-                      >
-                        {link.icon}
-                      </IconButton>
-                      <Typography variant="body2">{link.label}</Typography>
+                      <Box sx={{ width: 42, height: 42, flexShrink: 0, display: 'grid', placeItems: 'center', borderRadius: 2.25, color: 'primary.main', bgcolor: isDark ? 'rgba(167,139,250,0.09)' : 'rgba(79,70,229,0.07)' }}>{link.icon}</Box>
+                      <Box sx={{ minWidth: 0, flexGrow: 1 }}>
+                        <Typography color="text.secondary" sx={{ fontSize: '0.72rem', fontWeight: 650 }}>{link.label}</Typography>
+                        <Typography variant="body2" sx={{ overflowWrap: 'anywhere' }}>{link.value}</Typography>
+                      </Box>
+                      <ArrowOutwardRoundedIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
                     </Stack>
                   </motion.div>
                 ))}
@@ -164,102 +93,14 @@ export default function Contact() {
             </Grid>
 
             <Grid size={{ xs: 12, md: 7 }}>
-              <Paper
-                elevation={0}
-                component="form"
-                ref={formRef}
-                onSubmit={handleSubmit}
-                sx={{
-                  p: 4,
-                  borderRadius: 3,
-                  border: '1px solid',
-                  borderColor: isDark ? 'rgba(168,85,247,0.2)' : 'rgba(124,58,237,0.1)',
-                  bgcolor: isDark ? 'rgba(20,19,44,0.7)' : 'rgba(255,255,255,0.8)',
-                  backdropFilter: 'blur(10px)',
-                  transition: 'all 0.3s ease',
-                  '&:hover': {
-                    borderColor: isDark ? 'rgba(168,85,247,0.35)' : 'rgba(124,58,237,0.2)',
-                    boxShadow: isDark
-                      ? '0 8px 30px rgba(168,85,247,0.12)'
-                      : '0 8px 30px rgba(124,58,237,0.08)',
-                  },
-                  '& .MuiOutlinedInput-root': isDark
-                    ? {
-                        '& fieldset': { borderColor: 'rgba(168,85,247,0.25)' },
-                        '&:hover fieldset': { borderColor: 'rgba(168,85,247,0.5)' },
-                        '&.Mui-focused fieldset': { borderColor: '#22D3EE', boxShadow: '0 0 0 3px rgba(34,211,238,0.15)' },
-                      }
-                    : undefined,
-                }}
-              >
+              <Paper elevation={0} component="form" ref={formRef} onSubmit={handleSubmit} sx={{ p: { xs: 2.5, md: 4 }, borderRadius: 4, border: '1px solid', borderColor: 'divider', bgcolor: isDark ? 'rgba(17,24,39,0.72)' : '#FFFFFF', boxShadow: isDark ? 'none' : '0 20px 55px rgba(16,24,40,0.07)' }}>
+                <Typography variant="h5" sx={{ mb: 0.75 }}>Send a message</Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>Tell me about the role, product, or problem you’re working on.</Typography>
                 <Grid container spacing={2}>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField
-                      fullWidth
-                      label="Name"
-                      name="from_name"
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      required
-                      size="small"
-                    />
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField
-                      fullWidth
-                      label="Email"
-                      name="from_email"
-                      type="email"
-                      value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      required
-                      size="small"
-                    />
-                  </Grid>
-                  <Grid size={12}>
-                    <TextField
-                      fullWidth
-                      label="Message"
-                      name="message"
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      required
-                      multiline
-                      rows={4}
-                      size="small"
-                    />
-                  </Grid>
-                  <Grid size={12}>
-                    <Button
-                      type="submit"
-                      variant="contained"
-                      disabled={loading}
-                      endIcon={<SendIcon />}
-                      sx={{
-                        px: 4,
-                        py: 1.2,
-                        background: isDark
-                          ? 'linear-gradient(135deg, #A855F7, #22D3EE)'
-                          : 'linear-gradient(135deg, #7c3aed, #a855f7)',
-                        color: '#fff',
-                        boxShadow: isDark
-                          ? '0 4px 15px rgba(168,85,247,0.35)'
-                          : '0 4px 15px rgba(124,58,237,0.2)',
-                        '&:hover': {
-                          transform: 'translateY(-2px)',
-                          boxShadow: isDark
-                            ? '0 6px 25px rgba(34,211,238,0.45)'
-                            : '0 6px 25px rgba(124,58,237,0.3)',
-                        },
-                        '&:disabled': {
-                          background: 'grey.500',
-                        },
-                        transition: 'all 0.3s ease',
-                      }}
-                    >
-                      {loading ? 'Sending...' : 'Send Message'}
-                    </Button>
-                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}><TextField fullWidth label="Name" name="from_name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required /></Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}><TextField fullWidth label="Email" name="from_email" type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} required /></Grid>
+                  <Grid size={12}><TextField fullWidth label="Message" name="message" value={form.message} onChange={(event) => setForm({ ...form, message: event.target.value })} required multiline rows={5} /></Grid>
+                  <Grid size={12}><Button type="submit" variant="contained" disabled={loading} endIcon={<SendRoundedIcon />} sx={{ px: 3 }}>{loading ? 'Sending…' : 'Send message'}</Button></Grid>
                 </Grid>
               </Paper>
             </Grid>
@@ -267,19 +108,8 @@ export default function Contact() {
         </MotionBox>
       </Container>
 
-      <Snackbar
-        open={snackbar.open}
-        autoHideDuration={5000}
-        onClose={() => setSnackbar({ ...snackbar, open: false })}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      >
-        <Alert
-          onClose={() => setSnackbar({ ...snackbar, open: false })}
-          severity={snackbar.severity}
-          variant="filled"
-        >
-          {snackbar.message}
-        </Alert>
+      <Snackbar open={snackbar.open} autoHideDuration={5000} onClose={() => setSnackbar({ ...snackbar, open: false })} anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}>
+        <Alert onClose={() => setSnackbar({ ...snackbar, open: false })} severity={snackbar.severity} variant="filled">{snackbar.message}</Alert>
       </Snackbar>
     </Box>
   );

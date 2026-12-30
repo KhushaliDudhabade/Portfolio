@@ -1,38 +1,30 @@
-import { useEffect, useState, useRef } from 'react';
-import {
-  Box,
-  Typography,
-  Container,
-  Grid,
-  Paper,
-  Button,
-  Stack,
-  useTheme,
-} from '@mui/material';
+import { useEffect, useRef, useState } from 'react';
+import { Box, Typography, Container, Grid, Paper, Button, Stack, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
-import DownloadIcon from '@mui/icons-material/Download';
-import TrendingUpIcon from '@mui/icons-material/TrendingUp';
-import CodeIcon from '@mui/icons-material/Code';
-import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
-import WidgetsIcon from '@mui/icons-material/Widgets';
+import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
+import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
+import CodeRoundedIcon from '@mui/icons-material/CodeRounded';
+import RocketLaunchRoundedIcon from '@mui/icons-material/RocketLaunchRounded';
+import WidgetsRoundedIcon from '@mui/icons-material/WidgetsRounded';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import { accents } from '../theme';
 
 const MotionBox = motion.create(Box);
 const MotionPaper = motion.create(Paper);
 
 const stats = [
-  { icon: <WidgetsIcon sx={{ fontSize: 32 }} />, value: 25, suffix: '+', label: 'Reusable Components Built', color: accents.cyan },
-  { icon: <TrendingUpIcon sx={{ fontSize: 32 }} />, value: 30, suffix: '%', label: 'Performance Improvement', color: accents.green },
-  { icon: <RocketLaunchIcon sx={{ fontSize: 32 }} />, value: 20, suffix: '+', label: 'Features Delivered', color: accents.orange },
-  { icon: <CodeIcon sx={{ fontSize: 32 }} />, value: 2, suffix: '', label: 'Live Enterprise Products', color: accents.magenta },
+  { icon: <WidgetsRoundedIcon />, value: 25, suffix: '+', label: 'Reusable components', color: accents.blue },
+  { icon: <TrendingUpRoundedIcon />, value: 30, suffix: '%', label: 'Execution time reduced', color: accents.green },
+  { icon: <RocketLaunchRoundedIcon />, value: 20, suffix: '+', label: 'Enhancements delivered', color: accents.orange },
+  { icon: <CodeRoundedIcon />, value: 2, suffix: '+', label: 'Years of experience', color: accents.purple },
 ];
 
 const valueProps = [
-  '2 years of hands-on ReactJS experience building enterprise-grade applications',
-  'Proven track record of optimizing performance and reducing execution times',
-  'Experience with complex UI — workflow builders, CRM dashboards, data pipelines',
-  'Strong CS fundamentals: DSA, OOP, DBMS — not just a framework user',
-  'Self-driven, collaborative, and focused on delivering measurable impact',
+  'Builds reusable, responsive React.js interfaces for complex enterprise workflows.',
+  'Connects frontend experiences to Python and FastAPI services with clear API contracts.',
+  'Works across CRM, workflow automation, ETL pipelines, and third-party integrations.',
+  'Troubleshoots production issues and improves performance with measurable outcomes.',
+  'Collaborates across product, marketing, and business teams to ship useful features.',
 ];
 
 function AnimatedCounter({ target, suffix }) {
@@ -41,36 +33,25 @@ function AnimatedCounter({ target, suffix }) {
   const hasAnimated = useRef(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          const duration = 1500;
-          const steps = 40;
-          const increment = target / steps;
-          let current = 0;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              setCount(target);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(current));
-            }
-          }, duration / steps);
-        }
-      },
-      { threshold: 0.5 }
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || hasAnimated.current) return;
+      hasAnimated.current = true;
+      const steps = 36;
+      const increment = target / steps;
+      let current = 0;
+      const timer = window.setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          setCount(target);
+          window.clearInterval(timer);
+        } else setCount(Math.floor(current));
+      }, 32);
+    }, { threshold: 0.5 });
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, [target]);
 
-  return (
-    <Typography ref={ref} variant="h3" sx={{ fontWeight: 800 }}>
-      {count}{suffix}
-    </Typography>
-  );
+  return <Typography ref={ref} sx={{ fontSize: { xs: '1.7rem', md: '2.1rem' }, fontWeight: 800 }}>{count}{suffix}</Typography>;
 }
 
 export default function Impact() {
@@ -78,157 +59,44 @@ export default function Impact() {
   const isDark = theme.palette.mode === 'dark';
 
   return (
-    <Box
-      id="impact"
-      className={isDark ? 'bg-grid' : undefined}
-      sx={{
-        py: { xs: 6, md: 10 },
-        background: isDark ? '#0C0B1E' : 'linear-gradient(180deg, #f5f0ff 0%, #ede4ff 50%, #f5f0ff 100%)',
-      }}
-    >
+    <Box id="impact" className={isDark ? 'bg-grid' : undefined} sx={{ py: { xs: 7, md: 11 }, background: isDark ? '#090D1A' : '#FFFFFF' }}>
       <Container maxWidth="lg">
-        <MotionBox
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.7 }}
-        >
-          <Typography
-            variant="overline"
-            sx={{ display: 'block', letterSpacing: 3, fontWeight: 700, color: isDark ? '#D946EF' : 'primary.main' }}
-          >
-            Achievements
-          </Typography>
-          <Typography variant="h4" sx={{ mb: 1, fontWeight: 700 }}>
-            Impact & Achievements
-          </Typography>
-          <Box
-            sx={{
-              width: 60,
-              height: 4,
-              background: isDark
-                ? 'linear-gradient(90deg, #A855F7, #D946EF)'
-                : 'linear-gradient(90deg, #7c3aed, #a855f7)',
-              borderRadius: 2,
-              mb: 5,
-            }}
-          />
+        <MotionBox initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }}>
+          <Typography variant="overline" sx={{ display: 'block', letterSpacing: 2.4, fontWeight: 750, color: 'primary.main' }}>Measured contribution</Typography>
+          <Typography variant="h3" sx={{ mt: 0.5, mb: 5, fontSize: { xs: '2rem', md: '2.65rem' } }}>Impact beyond feature delivery.</Typography>
 
-          {/* Stats Grid */}
-          <Grid container spacing={3} sx={{ mb: 6 }}>
-            {stats.map((stat, i) => (
-              <Grid size={{ xs: 6, md: 3 }} key={i}>
-                <MotionPaper
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.5 }}
-                  elevation={0}
-                  sx={{
-                    p: 3,
-                    textAlign: 'center',
-                    borderRadius: 3,
-                    border: '1px solid',
-                    borderColor: isDark ? `${stat.color}30` : 'rgba(124,58,237,0.1)',
-                    bgcolor: isDark ? 'rgba(20,19,44,0.75)' : 'rgba(255,255,255,0.9)',
-                    backdropFilter: 'blur(10px)',
-                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                    '&:hover': {
-                      transform: 'translateY(-6px)',
-                      borderColor: stat.color,
-                      boxShadow: isDark ? `0 16px 40px ${stat.color}30` : '0 16px 40px rgba(124,58,237,0.12)',
-                    },
-                  }}
-                >
+          <Grid container spacing={2} sx={{ mb: 6 }}>
+            {stats.map((stat, index) => (
+              <Grid size={{ xs: 6, md: 3 }} key={stat.label}>
+                <MotionPaper initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08, duration: 0.45 }} elevation={0} sx={{ p: { xs: 2, md: 2.75 }, height: '100%', border: '1px solid', borderColor: 'divider', bgcolor: isDark ? 'rgba(17,24,39,0.72)' : '#FFFFFF', boxShadow: isDark ? 'none' : '0 10px 28px rgba(16,24,40,0.045)' }}>
                   <Box sx={{ color: isDark ? stat.color : 'primary.main', mb: 1 }}>{stat.icon}</Box>
                   <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 1, fontWeight: 500 }}>
-                    {stat.label}
-                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.35 }}>{stat.label}</Typography>
                 </MotionPaper>
               </Grid>
             ))}
           </Grid>
 
-          {/* Why Hire Me */}
-          <Grid container spacing={4} alignItems="center">
+          <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'stretch' }}>
             <Grid size={{ xs: 12, md: 7 }}>
-              <Typography variant="h5" sx={{ mb: 3, fontWeight: 700 }}>
-                Why Work With Me
-              </Typography>
-              <Box component="ul" sx={{ pl: 2 }}>
-                {valueProps.map((item, i) => (
-                  <motion.li
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.4 }}
-                  >
-                    <Typography
-                      variant="body1"
-                      color="text.secondary"
-                      sx={{ mb: 1.5, lineHeight: 1.8 }}
-                    >
-                      {item}
-                    </Typography>
-                  </motion.li>
+              <Typography variant="h4" sx={{ mb: 2.5 }}>What I bring to a product team</Typography>
+              <Stack spacing={1.5}>
+                {valueProps.map((item, index) => (
+                  <motion.div key={item} initial={{ opacity: 0, x: -14 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.07, duration: 0.4 }}>
+                    <Stack direction="row" spacing={1.25} sx={{ alignItems: 'flex-start' }}>
+                      <Box sx={{ mt: 0.15, width: 24, height: 24, flexShrink: 0, display: 'grid', placeItems: 'center', borderRadius: '50%', color: 'primary.main', bgcolor: isDark ? 'rgba(167,139,250,0.1)' : 'rgba(79,70,229,0.08)' }}><CheckRoundedIcon sx={{ fontSize: 16 }} /></Box>
+                      <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>{item}</Typography>
+                    </Stack>
+                  </motion.div>
                 ))}
-              </Box>
+              </Stack>
             </Grid>
 
             <Grid size={{ xs: 12, md: 5 }}>
-              <Paper
-                elevation={0}
-                sx={{
-                  p: 4,
-                  textAlign: 'center',
-                  border: '1px solid',
-                  borderColor: isDark ? 'rgba(168,85,247,0.2)' : 'rgba(124,58,237,0.12)',
-                  bgcolor: isDark ? 'rgba(20,19,44,0.7)' : 'rgba(255,255,255,0.8)',
-                  backdropFilter: 'blur(10px)',
-                  borderRadius: 4,
-                }}
-              >
-                <Typography variant="h6" sx={{ mb: 1, fontWeight: 700 }}>
-                  Interested in my work?
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-                  Download my resume for a detailed overview of my experience,
-                  projects, and technical skills.
-                </Typography>
-                <Stack spacing={2} alignItems="center">
-                  <Button
-                    variant="contained"
-                    size="large"
-                    startIcon={<DownloadIcon />}
-                    href="/resume.pdf"
-                    download="Khushali_Dudhabade_Resume.pdf"
-                    sx={{
-                      px: 4,
-                      py: 1.5,
-                      background: isDark
-                        ? 'linear-gradient(135deg, #A855F7, #D946EF)'
-                        : 'linear-gradient(135deg, #7c3aed, #a855f7)',
-                      color: '#fff',
-                      boxShadow: isDark
-                        ? '0 4px 20px rgba(168,85,247,0.4)'
-                        : '0 4px 20px rgba(124,58,237,0.3)',
-                      '&:hover': {
-                        transform: 'translateY(-2px)',
-                        boxShadow: isDark
-                          ? '0 6px 30px rgba(217,70,239,0.5)'
-                          : '0 6px 30px rgba(124,58,237,0.4)',
-                      },
-                      transition: 'all 0.3s ease',
-                    }}
-                  >
-                    Download Resume
-                  </Button>
-                  <Typography variant="caption" color="text.secondary">
-                    PDF • Updated July 2025
-                  </Typography>
-                </Stack>
+              <Paper elevation={0} sx={{ p: { xs: 3, md: 4 }, height: '100%', border: '1px solid', borderColor: isDark ? 'rgba(167,139,250,0.22)' : 'rgba(79,70,229,0.16)', bgcolor: isDark ? 'rgba(17,24,39,0.76)' : '#FFFFFF', boxShadow: isDark ? 'none' : '0 18px 45px rgba(16,24,40,0.065)', borderRadius: 4 }}>
+                <Typography variant="h5" sx={{ mb: 1.25 }}>Want the complete profile?</Typography>
+                <Typography color="text.secondary" sx={{ mb: 3, lineHeight: 1.7 }}>Download my resume for the full experience, project, education, and technical skill details.</Typography>
+                <Button variant="contained" size="large" startIcon={<DownloadRoundedIcon />} href="/resume.pdf" download="Khushali_Dudhabade_Resume.pdf">Download resume</Button>
               </Paper>
             </Grid>
           </Grid>

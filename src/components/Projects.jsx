@@ -1,7 +1,8 @@
 import { Box, Typography, Container, Card, CardContent, Chip, Button, Stack, Grid, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
-import LaunchIcon from '@mui/icons-material/Launch';
+import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
 import { accents } from '../theme';
 
 const MotionCard = motion.create(Card);
@@ -9,239 +10,116 @@ const MotionCard = motion.create(Card);
 const projects = [
   {
     title: 'Sigma CRM',
-    subtitle: 'Sales, Marketing & Support Platform',
+    subtitle: 'Enterprise CRM Platform',
+    date: 'Mar 2026 — Present',
     color: accents.purple,
-    description:
-      'Enterprise CRM supporting deal pipelines, campaign automation, ticketing, and analytics dashboards with a visual workflow builder.',
-    tech: ['ReactJS', 'React Query', 'Material UI', 'FastAPI'],
+    description: 'Full-stack CRM modules for lead, contact, company, deal, and sales pipeline management, plus customer support and marketing automation.',
+    tech: ['React.js', 'React Query', 'React Flow', 'FastAPI', 'PostgreSQL'],
     contributions: [
-      'Built frontend modules for deal pipelines, ticketing, and analytics',
-      'Implemented visual workflow builder with 7 trigger types and 10+ automated actions',
-      'Crafted marketing interfaces for campaigns, audience segmentation, and email templates',
-      'Engineered bulk import/export with column mapping and batch processing',
-      'Enabled scalable operations with RBAC, React Query caching, and webhook integration',
+      'Engineered configurable workflow automation with triggers, nested conditions, scheduled execution, and background processing.',
+      'Implemented backend services with FastAPI, SQLAlchemy, and PostgreSQL for business logic, validation, and multi-tenant operations.',
+      'Integrated Microsoft Graph, Gmail APIs, Google Calendar, and AWS SES for approvals, meetings, email reporting, and asynchronous processing.',
     ],
     live: 'https://www.sigma.hyperminds.tech/crm',
     github: null,
   },
   {
-    title: 'Skyshift',
+    title: 'Skyshift ETL',
     subtitle: 'ETL & Data Integration Platform',
-    color: accents.cyan,
-    description:
-      'Enterprise ETL platform with scheduled and on-demand data pipelines, visual workflow editors, and enterprise connector integrations.',
-    tech: ['ReactJS', 'React Flow', 'Redux', 'Material UI', 'FastAPI'],
+    date: 'Jan 2025 — Feb 2026',
+    color: accents.blue,
+    description: 'Multi-tenant ETL platform supporting scheduled and on-demand data pipelines with configurable, validation-aware workflow editors.',
+    tech: ['React.js', 'Redux', 'React Flow', 'FastAPI'],
     contributions: [
-      'Designed visual workflow editors using React Flow for pipeline creation and execution',
-      'Integrated FastAPI REST APIs with Salesforce, Snowflake, Databricks, HubSpot connectors',
-      'Supported frontend features for scheduled and on-demand data pipelines',
+      'Created React Flow pipeline editors with connector configuration, entity selection, fuzzy-assisted field mapping, and execution controls.',
+      'Connected FastAPI REST APIs with Salesforce, Snowflake, Databricks, HubSpot, GitHub, Jira, Oracle, and MSSQL.',
+      'Supported OAuth 2.0, Basic and token authentication, webhooks, cancellation, logs, and analytics.',
     ],
     live: 'https://app.myskyshift.com/',
     github: null,
   },
   {
     title: 'Personal Finance Tracker',
-    subtitle: 'Full-Stack Web App',
+    subtitle: 'Full-Stack Web Application',
+    date: 'Sept 2024',
     color: accents.green,
-    description:
-      'Personal finance tracker for monitoring income, expenses, and real-time account balance with secure authentication and interactive charts.',
-    tech: ['ReactJS', 'JavaScript', 'Firebase', 'Firestore'],
+    description: 'Personal finance dashboard for tracking income, expenses, and account balances with secure authentication and visual spending insights.',
+    tech: ['React.js', 'JavaScript', 'Firebase', 'Cloud Firestore'],
     contributions: [
-      'Created finance tracker with real-time income and expense monitoring',
-      'Leveraged Firebase Authentication and Firestore for secure data management',
-      'Built interactive charts for spending insights and analytics',
+      'Built income, expense, and balance tracking in a clear responsive dashboard.',
+      'Used Firebase Authentication and Cloud Firestore for private, real-time user data.',
+      'Added interactive charts to make spending patterns and financial trends easier to understand.',
     ],
     live: null,
     github: 'https://github.com/KhushaliDudhabade/personalFinanceTracker',
   },
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 50 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.2, duration: 0.6, ease: 'easeOut' },
-  }),
-};
-
 export default function Projects() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
 
   return (
-    <Box
-      id="projects"
-      className={isDark ? 'bg-grid' : undefined}
-      sx={{
-        py: { xs: 6, md: 10 },
-        background: isDark
-          ? '#0C0B1E'
-          : 'linear-gradient(180deg, #f5f0ff 0%, #ede4ff 50%, #f5f0ff 100%)',
-      }}
-    >
+    <Box id="projects" className={isDark ? 'bg-grid' : undefined} sx={{ py: { xs: 7, md: 11 }, background: isDark ? '#090D1A' : '#FFFFFF' }}>
       <Container maxWidth="lg">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.7 }}
-        >
-          <Typography
-            variant="overline"
-            sx={{ display: 'block', letterSpacing: 3, fontWeight: 700, color: isDark ? '#D946EF' : 'primary.main' }}
-          >
-            Work
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }}>
+          <Typography variant="overline" sx={{ display: 'block', letterSpacing: 2.4, fontWeight: 750, color: 'primary.main' }}>Selected work</Typography>
+          <Typography variant="h3" sx={{ mt: 0.5, mb: 1.5, fontSize: { xs: '2rem', md: '2.65rem' } }}>Products built for real business workflows.</Typography>
+          <Typography color="text.secondary" sx={{ maxWidth: 690, mb: 5, lineHeight: 1.75 }}>
+            Enterprise CRM, workflow automation, ETL integrations, and a personal product that show both frontend depth and full-stack delivery.
           </Typography>
-          <Typography variant="h4" sx={{ mb: 1, fontWeight: 700 }}>
-            Featured Projects
-          </Typography>
-          <Box
-            sx={{
-              width: 60,
-              height: 4,
-              background: isDark
-                ? 'linear-gradient(90deg, #A855F7, #D946EF)'
-                : 'linear-gradient(90deg, #7c3aed, #a855f7)',
-              borderRadius: 2,
-              mb: 4,
-            }}
-          />
         </motion.div>
 
-        <Grid container spacing={3}>
-          {projects.map((project, i) => (
-            <Grid size={{ xs: 12, md: 4 }} key={i}>
+        <Grid container spacing={2.5}>
+          {projects.map((project, index) => (
+            <Grid size={{ xs: 12, md: 4 }} key={project.title}>
               <MotionCard
-                custom={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-50px' }}
-                variants={cardVariants}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ delay: index * 0.1, duration: 0.5 }}
                 elevation={0}
                 sx={{
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
-                  position: 'relative',
-                  overflow: 'hidden',
                   borderRadius: 3,
                   border: '1px solid',
-                  borderColor: isDark ? `${project.color}30` : 'rgba(124,58,237,0.1)',
-                  bgcolor: isDark ? 'rgba(20,19,44,0.75)' : 'rgba(255,255,255,0.9)',
-                  backdropFilter: 'blur(10px)',
-                  transition: 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
-                  '&::before': isDark
-                    ? {
-                        content: '""',
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        width: '100%',
-                        height: 3,
-                        background: project.color,
-                      }
-                    : undefined,
-                  '&:hover': {
-                    transform: 'translateY(-10px)',
-                    borderColor: project.color,
-                    boxShadow: isDark
-                      ? `0 20px 50px ${project.color}30`
-                      : '0 20px 50px rgba(124,58,237,0.15)',
-                  },
+                  borderColor: 'divider',
+                  bgcolor: isDark ? 'rgba(17,24,39,0.72)' : '#FFFFFF',
+                  boxShadow: isDark ? 'none' : '0 14px 38px rgba(16,24,40,0.06)',
+                  position: 'relative',
+                  overflow: 'hidden',
+                  transition: 'transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease',
+                  '&::before': { content: '""', position: 'absolute', inset: '0 0 auto', height: 4, background: isDark ? project.color : 'linear-gradient(90deg, #4F46E5, #7C3AED)' },
+                  '&:hover': { transform: 'translateY(-7px)', borderColor: isDark ? `${project.color}70` : 'rgba(79,70,229,0.3)', boxShadow: isDark ? `0 20px 45px ${project.color}14` : '0 22px 50px rgba(16,24,40,0.1)' },
                 }}
               >
-                <CardContent sx={{ flexGrow: 1, p: 3 }}>
-                  <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
-                    {project.title}
-                  </Typography>
-                  <Typography
-                    variant="caption"
-                    sx={{
-                      fontWeight: 600,
-                      color: isDark ? project.color : undefined,
-                      ...(!isDark && {
-                        background: 'linear-gradient(90deg, #7c3aed, #a855f7)',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                      }),
-                    }}
-                  >
-                    {project.subtitle}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ mt: 2, mb: 2, lineHeight: 1.7 }}>
-                    {project.description}
-                  </Typography>
+                <CardContent sx={{ flexGrow: 1, p: 3, pt: 3.5 }}>
+                  <Stack direction="row" spacing={1} sx={{ mb: 0.75, alignItems: 'start', justifyContent: 'space-between' }}>
+                    <Typography variant="h6">{project.title}</Typography>
+                  </Stack>
+                  <Typography variant="body2" color="primary.main" sx={{ fontWeight: 650, mb: 1.25 }}>{project.subtitle}</Typography>
+                  <Stack direction="row" spacing={0.75} color="text.secondary" sx={{ mb: 2, alignItems: 'center' }}>
+                    <CalendarMonthOutlinedIcon sx={{ fontSize: 16 }} />
+                    <Typography variant="caption" sx={{ fontWeight: 600 }}>{project.date}</Typography>
+                  </Stack>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2.25, lineHeight: 1.7 }}>{project.description}</Typography>
 
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-                    Key Contributions:
-                  </Typography>
-                  <Box component="ul" sx={{ pl: 2, mt: 0.5, mb: 2 }}>
-                    {project.contributions.map((c, j) => (
-                      <Typography component="li" variant="caption" color="text.secondary" key={j} sx={{ mb: 0.3 }}>
-                        {c}
-                      </Typography>
+                  <Box component="ul" sx={{ pl: 2.1, mb: 2.5, color: isDark ? project.color : 'primary.main' }}>
+                    {project.contributions.map((contribution) => (
+                      <Typography component="li" variant="caption" color="text.secondary" key={contribution} sx={{ mb: 0.7, pl: 0.25, lineHeight: 1.55 }}>{contribution}</Typography>
                     ))}
                   </Box>
 
-                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 2 }}>
-                    {project.tech.map((t) => (
-                      <Chip
-                        key={t}
-                        label={t}
-                        size="small"
-                        variant="outlined"
-                        sx={{
-                          fontSize: '0.7rem',
-                          borderRadius: '999px',
-                          borderColor: isDark ? `${project.color}50` : 'rgba(124,58,237,0.3)',
-                          bgcolor: isDark ? `${project.color}12` : 'transparent',
-                        }}
-                      />
-                    ))}
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.65 }}>
+                    {project.tech.map((tech) => <Chip key={tech} label={tech} size="small" variant="outlined" sx={{ fontSize: '0.68rem', borderColor: 'divider', bgcolor: isDark ? `${project.color}08` : '#FAFBFC' }} />)}
                   </Box>
                 </CardContent>
 
-                <Stack direction="row" spacing={1} sx={{ p: 2, pt: 0 }}>
-                  {project.live && (
-                    <Button
-                      size="small"
-                      variant="contained"
-                      startIcon={<LaunchIcon />}
-                      href={project.live}
-                      target="_blank"
-                      sx={{
-                        background: isDark
-                          ? `linear-gradient(135deg, ${project.color}, #A855F7)`
-                          : 'linear-gradient(135deg, #7c3aed, #a855f7)',
-                        color: '#fff',
-                        borderRadius: '999px',
-                        boxShadow: isDark ? `0 4px 16px ${project.color}40` : 'none',
-                        '&:hover': { transform: 'scale(1.02)', boxShadow: isDark ? `0 6px 22px ${project.color}55` : 'none' },
-                        transition: 'all 0.3s ease',
-                      }}
-                    >
-                      Live Demo
-                    </Button>
-                  )}
-                  {project.github && (
-                    <Button
-                      size="small"
-                      variant="outlined"
-                      startIcon={<GitHubIcon />}
-                      href={project.github}
-                      target="_blank"
-                      sx={{
-                        borderRadius: '999px',
-                        borderColor: isDark ? `${project.color}60` : undefined,
-                        color: isDark ? '#F1EFFF' : undefined,
-                        '&:hover': { transform: 'scale(1.02)' },
-                        transition: 'all 0.3s ease',
-                      }}
-                    >
-                      GitHub
-                    </Button>
-                  )}
+                <Stack direction="row" spacing={1} sx={{ p: 3, pt: 0 }}>
+                  {project.live && <Button size="small" variant="contained" startIcon={<LaunchRoundedIcon />} href={project.live} target="_blank" rel="noopener noreferrer">View live</Button>}
+                  {project.github && <Button size="small" variant="outlined" startIcon={<GitHubIcon />} href={project.github} target="_blank" rel="noopener noreferrer">View code</Button>}
                 </Stack>
               </MotionCard>
             </Grid>

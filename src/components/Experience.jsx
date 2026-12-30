@@ -1,165 +1,67 @@
-import { Box, Typography, Container, Paper, Chip, Stack, useTheme } from '@mui/material';
+import { Box, Typography, Container, Paper, Chip, Stack, Grid, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
-import WorkIcon from '@mui/icons-material/Work';
+import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 
 const MotionBox = motion.create(Box);
 
 const responsibilities = [
-  'Developed 25+ reusable and responsive UI components using ReactJS, Redux, and Material UI (MUI)',
-  'Optimized visual workflow editors using React Flow, reducing ETL pipeline creation time',
-  'Integrated FastAPI REST APIs for ETL workflow execution, scheduling, and real-time data processing',
-  'Resolved production issues by debugging frontend applications, reducing execution time by 30%',
-  'Delivered 20+ client-requested feature enhancements and integrated AI-powered chatbot using Flowise AI',
-  'Collaborated with cross-functional teams for feature delivery and code reviews',
+  'Developed 25+ reusable and responsive UI components using React.js, Redux, and Material UI, improving consistency and frontend delivery efficiency.',
+  'Contributed to a full-stack React.js and Python (FastAPI) CRM platform covering sales pipelines, customer support, marketing automation, and business operations.',
+  'Designed React Flow workflow automation interfaces and supported FastAPI REST APIs for configurable triggers, conditional logic, automated actions, and scheduled workflows.',
+  'Integrated Microsoft Graph, Gmail APIs, Google Calendar, and AWS SES for email communication, campaign delivery, and meeting scheduling.',
+  'Troubleshot production issues and optimized ETL workflows, reducing execution time by 30% while delivering 20+ client-requested enhancements.',
 ];
+
+const technologies = ['React.js', 'Redux', 'React Flow', 'Material UI', 'Python', 'FastAPI', 'REST APIs'];
 
 export default function Experience() {
   const theme = useTheme();
   const isDark = theme.palette.mode === 'dark';
 
   return (
-    <Box
-      id="experience"
-      className={isDark ? 'bg-grid' : undefined}
-      sx={{
-        py: { xs: 6, md: 10 },
-        background: isDark ? '#0C0B1E' : 'linear-gradient(180deg, #ffffff 0%, #f5f0ff 100%)',
-      }}
-    >
+    <Box id="experience" className={isDark ? 'bg-grid' : undefined} sx={{ py: { xs: 7, md: 11 }, background: isDark ? '#090D1A' : '#F7F8FC' }}>
       <Container maxWidth="lg">
-        <MotionBox
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.7 }}
-        >
-          <Typography
-            variant="overline"
-            sx={{ display: 'block', letterSpacing: 3, fontWeight: 700, color: isDark ? '#D946EF' : 'primary.main' }}
-          >
-            Experience
+        <MotionBox initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.6 }}>
+          <Typography variant="overline" sx={{ display: 'block', letterSpacing: 2.4, fontWeight: 750, color: 'primary.main' }}>Professional experience</Typography>
+          <Typography variant="h3" sx={{ mt: 0.5, mb: 1.5, fontSize: { xs: '2rem', md: '2.65rem' } }}>Building enterprise products that teams rely on.</Typography>
+          <Typography color="text.secondary" sx={{ maxWidth: 650, mb: 5, lineHeight: 1.75 }}>
+            Hands-on product engineering across CRM, workflow automation, ETL integrations, and production support.
           </Typography>
-          <Typography variant="h4" sx={{ mb: 1, fontWeight: 700 }}>
-            Experience
-          </Typography>
-          <Box
-            sx={{
-              width: 60,
-              height: 4,
-              background: isDark
-                ? 'linear-gradient(90deg, #A855F7, #D946EF)'
-                : 'linear-gradient(90deg, #7c3aed, #a855f7)',
-              borderRadius: 2,
-              mb: 4,
-            }}
-          />
 
-          <Paper
-            elevation={0}
-            sx={{
-              p: 4,
-              borderRadius: 3,
-              border: '1px solid',
-              borderColor: isDark ? 'rgba(34,211,238,0.2)' : 'rgba(124,58,237,0.12)',
-              bgcolor: isDark ? 'rgba(20,19,44,0.75)' : 'rgba(255,255,255,0.9)',
-              backdropFilter: 'blur(10px)',
-              position: 'relative',
-              overflow: 'hidden',
-              transition: 'all 0.4s ease',
-              '&:hover': {
-                boxShadow: isDark
-                  ? '0 16px 40px rgba(34,211,238,0.15)'
-                  : '0 16px 40px rgba(124,58,237,0.1)',
-                borderColor: isDark ? 'rgba(34,211,238,0.4)' : 'rgba(124,58,237,0.25)',
-              },
-              '&::before': {
-                content: '""',
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: 4,
-                height: '100%',
-                background: isDark
-                  ? 'linear-gradient(180deg, #22D3EE, #A855F7)'
-                  : 'linear-gradient(180deg, #7c3aed, #a855f7)',
-              },
-            }}
-          >
-            <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
-              <Box
-                sx={{
-                  p: 1,
-                  borderRadius: 2,
-                  bgcolor: isDark ? 'rgba(34,211,238,0.12)' : 'rgba(124,58,237,0.08)',
-                  boxShadow: isDark ? '0 0 24px rgba(34,211,238,0.35)' : 'none',
-                }}
-              >
-                <WorkIcon sx={{ fontSize: 32, color: isDark ? '#22D3EE' : 'primary.main' }} />
-              </Box>
-              <Box>
-                <Typography variant="h5" sx={{ fontWeight: 700 }}>
-                  Software Engineer
-                </Typography>
-                <Typography
-                  variant="subtitle1"
-                  sx={{
-                    fontWeight: 600,
-                    background: isDark
-                      ? 'linear-gradient(90deg, #22D3EE, #A855F7)'
-                      : 'linear-gradient(90deg, #7c3aed, #a855f7)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                  }}
-                >
-                  Hyperminds Tech Private Limited
-                </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  Oct 2024 — Present · Pune, Maharashtra
-                </Typography>
-              </Box>
-            </Stack>
+          <Paper elevation={0} sx={{ p: { xs: 2.5, md: 4 }, borderRadius: 4, border: '1px solid', borderColor: 'divider', bgcolor: isDark ? 'rgba(17,24,39,0.72)' : '#FFFFFF', boxShadow: isDark ? 'none' : '0 20px 55px rgba(16,24,40,0.07)', position: 'relative', overflow: 'hidden' }}>
+            <Box sx={{ position: 'absolute', inset: '0 auto 0 0', width: 4, background: 'linear-gradient(180deg, #4F46E5, #7C3AED)' }} />
+            <Grid container spacing={{ xs: 3, md: 5 }}>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Stack direction="row" spacing={1.5} sx={{ mb: 2.5, alignItems: 'center' }}>
+                  <Box sx={{ width: 46, height: 46, display: 'grid', placeItems: 'center', borderRadius: 2.5, color: 'primary.main', bgcolor: isDark ? 'rgba(167,139,250,0.1)' : 'rgba(79,70,229,0.07)' }}>
+                    <WorkOutlineRoundedIcon />
+                  </Box>
+                  <Box>
+                    <Typography variant="h6">Software Engineer</Typography>
+                    <Typography color="primary.main" variant="body2" sx={{ fontWeight: 650 }}>Hyperminds Tech Private Limited</Typography>
+                  </Box>
+                </Stack>
+                <Stack spacing={1.2} color="text.secondary">
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}><CalendarMonthOutlinedIcon sx={{ fontSize: 18 }} /><Typography variant="body2">Oct 2024 — Present</Typography></Stack>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}><LocationOnOutlinedIcon sx={{ fontSize: 18 }} /><Typography variant="body2">Pune, Maharashtra</Typography></Stack>
+                </Stack>
+              </Grid>
 
-            <Box component="ul" sx={{ pl: 2, mb: 3 }}>
-              {responsibilities.map((item, i) => (
-                <motion.li
-                  key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.4 }}
-                >
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
-                    sx={{ mb: 1, lineHeight: 1.7 }}
-                  >
-                    {item}
-                  </Typography>
-                </motion.li>
-              ))}
-            </Box>
-
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-              {['ReactJS', 'Redux', 'React Flow', 'Material UI', 'FastAPI', 'Flowise AI', 'REST APIs'].map((tech) => (
-                <Chip
-                  key={tech}
-                  label={tech}
-                  size="small"
-                  sx={{
-                    borderRadius: '999px',
-                    borderColor: isDark ? 'rgba(34,211,238,0.4)' : 'rgba(124,58,237,0.3)',
-                    border: '1px solid',
-                    bgcolor: isDark ? 'rgba(34,211,238,0.08)' : 'rgba(124,58,237,0.06)',
-                    fontWeight: 500,
-                    transition: 'all 0.3s ease',
-                    '&:hover': {
-                      bgcolor: isDark ? 'rgba(34,211,238,0.18)' : 'rgba(124,58,237,0.12)',
-                      transform: 'scale(1.05)',
-                    },
-                  }}
-                />
-              ))}
-            </Box>
+              <Grid size={{ xs: 12, md: 8 }}>
+                <Box component="ul" sx={{ pl: 2.25, m: 0, color: 'primary.main' }}>
+                  {responsibilities.map((item, index) => (
+                    <motion.li key={item} initial={{ opacity: 0, x: -14 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08, duration: 0.4 }}>
+                      <Typography variant="body2" color="text.secondary" sx={{ mb: 1.15, lineHeight: 1.72, pl: 0.4 }}>{item}</Typography>
+                    </motion.li>
+                  ))}
+                </Box>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.8, mt: 2.5 }}>
+                  {technologies.map((tech) => <Chip key={tech} label={tech} size="small" variant="outlined" sx={{ borderColor: 'divider', bgcolor: isDark ? 'rgba(167,139,250,0.05)' : '#F8FAFC' }} />)}
+                </Box>
+              </Grid>
+            </Grid>
           </Paper>
         </MotionBox>
       </Container>

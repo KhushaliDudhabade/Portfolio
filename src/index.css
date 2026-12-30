@@ -1,5 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --scrollbar-track: #eef0f6;
+  --scrollbar-thumb: #6366f1;
+}
+
+:root[data-theme='dark'] {
+  --scrollbar-track: #090d1a;
+  --scrollbar-thumb: #8b5cf6;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -8,37 +20,44 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-width: 320px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0c0b1e;
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #a855f7;
-  border-radius: 4px;
+  background: var(--scrollbar-thumb);
+  border: 2px solid var(--scrollbar-track);
+  border-radius: 999px;
 }
 
 ::selection {
-  background: #a855f7;
+  background: #6366f1;
   color: #fff;
 }
 
-/* Faint ambient grid used behind dark sections */
 .bg-grid {
   background-image:
-    repeating-linear-gradient(0deg, rgba(168, 85, 247, 0.06) 0px, transparent 1px, transparent 40px),
-    repeating-linear-gradient(90deg, rgba(168, 85, 247, 0.06) 0px, transparent 1px, transparent 40px);
+    repeating-linear-gradient(0deg, rgba(139, 92, 246, 0.045) 0, transparent 1px, transparent 44px),
+    repeating-linear-gradient(90deg, rgba(139, 92, 246, 0.045) 0, transparent 1px, transparent 44px);
 }
 
 @keyframes ambientDrift {
@@ -46,27 +65,16 @@ body {
   50% { transform: translate(3%, -4%) scale(1.08); }
 }
 
-@keyframes glowPulse {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-}
-
 @keyframes floatY {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes rotateBorder {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  50% { transform: translateY(-8px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-grid, [class*='glow'] {
-    animation: none !important;
-  }
-  * {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
